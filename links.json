@@ -25,10 +25,12 @@
     {
       "id": "69395571-5c9b-4551-92a3-b299a3fea7dc",
       "url": "https://web.dev/learn/performance",
-      "title": "performance",
-      "type": "blog",
+      "title": "Google Web.Dev",
+      "type": "docs",
       "topic": "Frontend",
-      "tags": [],
+      "tags": [
+        "fe all"
+      ],
       "addedAt": "2026-12-02T12:40:06.002Z"
     },
     {
