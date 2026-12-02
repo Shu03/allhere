@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>AllHere — Your interview prep library</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="AllHere home"><span class="brand-mark">a<span>.</span></span><span>allhere<span class="brand-dot">.</span></span></a>
+      <div class="top-actions">
+        <span class="public-label"><span class="public-dot"></span> PUBLIC LIBRARY</span>
+        <button id="connect-button" class="button button-outline" type="button">Owner access <span aria-hidden="true">↗</span></button>
+        <button id="disconnect-button" class="button button-outline" type="button" hidden>Forget token</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR INTERVIEW PREP LIBRARY</p>
+        <h1>Less tabs.<br><em>More clarity.</em></h1>
+        <p class="hero-description">All the good stuff, finally in one place. A home for the resources that help you learn, build, and get interview-ready.</p>
+        <div class="hero-actions owner-only" hidden>
+          <button id="add-button" class="button button-primary" type="button"><span aria-hidden="true">＋</span> Add a resource</button>
+          <button id="bulk-button" class="button button-outline" type="button">Bulk import <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card art-card-back"><span>01 / COLLECT</span><strong>Good ideas<br>belong here.</strong><i>✳</i></div>
+        <div class="art-card art-card-front"><span>02 / EXPLORE</span><strong>Your next<br>aha moment<span>.</span></strong><div class="art-lines"><i></i><i></i><i></i></div></div>
+        <span class="art-star">✳</span>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</p><h2 id="library-title">Your library<span class="heading-dot">.</span></h2></div>
+        <p class="section-note">A little less searching,<br>a lot more learning.</p>
+      </div>
+      <div class="filter-panel">
+        <div class="search-wrap"><span aria-hidden="true">⌕</span><label class="sr-only" for="search">Search resources</label><input id="search" type="search" placeholder="Search resources, topics, tags..."></div>
+        <label class="sr-only" for="topic-filter">Filter by topic</label><select id="topic-filter"><option value="">All topics</option></select>
+        <label class="sr-only" for="type-filter">Filter by type</label><select id="type-filter"><option value="">All types</option></select>
+        <label class="sr-only" for="tag-filter">Filter by tag</label><select id="tag-filter"><option value="">All tags</option></select>
+      </div>
+      <div class="results-bar"><span id="result-count" aria-live="polite">Loading resources...</span><button id="clear-filters" class="text-button" type="button" hidden>Clear filters ×</button></div>
+      <div id="library-message" role="status"></div>
+      <div id="topic-groups"></div>
+    </section>
+  </main>
+  <footer><span class="footer-brand">allhere<span>.</span></span><span>Curated for the curious <span aria-hidden="true">✳</span></span></footer>
+
+  <dialog id="connect-dialog">
+    <form id="connect-form">
+      <div class="dialog-heading"><div><p class="eyebrow">OWNER ACCESS</p><h2>Make it yours<span class="heading-dot">.</span></h2></div><button class="close-button" type="button" data-close aria-label="Close">×</button></div>
+      <p class="dialog-description">Connect your GitHub repository to add and manage resources. Your token stays in this browser.</p>
+      <label for="owner">GitHub username or organization</label><input id="owner" name="owner" autocomplete="off" required placeholder="e.g. your-username">
+      <label for="repo">Repository name</label><input id="repo" name="repo" autocomplete="off" required placeholder="e.g. allhere">
+      <label for="branch">Branch</label><input id="branch" name="branch" required value="main">
+      <label for="token">Fine-grained GitHub token</label><input id="token" name="token" type="password" autocomplete="off" required placeholder="github_pat_...">
+      <p class="form-help">Limit the token to this repository with Contents read and write. Browser storage is accessible to scripts on this origin; use a trusted device and forget the token when finished.</p>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-primary">Connect repository</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="resource-dialog">
+    <form id="resource-form">
+      <div class="dialog-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2 id="resource-heading">Add a resource<span class="heading-dot">.</span></h2></div><button class="close-button" type="button" data-close aria-label="Close">×</button></div>
+      <p class="dialog-description">A great link deserves a place to live.</p>
+      <label for="resource-url">URL</label><input id="resource-url" name="url" type="url" required placeholder="https://...">
+      <label for="resource-title">Title</label><input id="resource-title" name="title" required placeholder="Give this resource a name">
+      <div class="form-grid">
+        <div><label for="resource-type">Type</label><select id="resource-type" name="type" required></select></div>
+        <div><label for="resource-topic">Topic</label><select id="resource-topic" name="topic" required></select></div>
+      </div>
+      <div id="new-topic-wrap" hidden><label for="new-topic">New topic name</label><input id="new-topic" name="newTopic" maxlength="80" placeholder="e.g. TypeScript"></div>
+      <label for="resource-tags">Tags <span class="optional">optional</span></label><input id="resource-tags" name="tags" placeholder="e.g. hooks, patterns, fundamentals">
+      <p class="form-help">Separate tags with commas.</p><p class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-primary">Save resource</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="bulk-dialog">
+    <form id="bulk-form">
+      <div class="dialog-heading"><div><p class="eyebrow">A FRESH START</p><h2>Bring your links<span class="heading-dot">.</span></h2></div><button class="close-button" type="button" data-close aria-label="Close">×</button></div>
+      <p class="dialog-description">Paste links separated by spaces or new lines. Lines starting with # are ignored.</p>
+      <label for="bulk-urls">Links</label><textarea id="bulk-urls" name="urls" rows="8" required placeholder="https://..."></textarea>
+      <label for="bulk-topic">Topic for this batch</label><select id="bulk-topic" name="topic" required></select>
+      <p class="form-help">Titles and types are guessed from each URL. You can edit them later.</p><p class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button type="submit" class="button button-primary">Import links</button></div>
+    </form>
+  </dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
